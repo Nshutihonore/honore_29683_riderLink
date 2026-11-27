@@ -7,7 +7,7 @@
 - **University:** Adventist University of Central Africa (AUCA)
 - **Tools:** Oracle Database, SQL Developer, Oracle APEX
 - **Repository:** honore_29683_riderLink
-- **Current phase:** Phase II (Data Sourcing, Normalization and Logical Design)
+- **Current phase:** Phase III (Pluggable Database Creation)
 
 ---
 
@@ -87,6 +87,8 @@ docs/business_process/  Phase I diagram (PDF, .drawio) and explanation
 data/raw/           raw dataset file (never edited)
 data/dataset_card.md  source, licence, size and data-quality counts
 docs/design/        normalization.md, erd.png, data_dictionary.md
+database/setup/     numbered SQL scripts for the PDB (Phase III)
+screenshots/        EM Express screenshots and query output
 innovation/         APEX app documentation and screenshots
 ```
 
@@ -111,6 +113,17 @@ innovation/         APEX app documentation and screenshots
 - **Data dictionary:** [docs/design/data_dictionary.md](docs/design/data_dictionary.md)
 
 The design has 11 tables: SERVICE_CITY, RIDER, VEHICLE_TYPE, RESTAURANT, AREA_TYPE, WEATHER_CONDITION, TRAFFIC_LEVEL, ORDER_TYPE, DELIVERY_ORDER, ORDER_ASSIGNMENT and AUDIT_LOG.
+
+## Phase III – Database (PDB) Creation
+
+- **Pluggable database:** `wed_29683_honore_riderlink_db`
+- **Admin user:** `honore_admin` (DBA role inside the PDB)
+- **Tablespaces:** `riderlink_data` (100M, max 1G), `riderlink_idx` (50M, max 500M), `riderlink_temp` (50M, max 500M); each grows by 10M
+- **EM Express port:** 5583 (https://localhost:5583/em)
+- **Scripts (run in order):** [01_create_pdb.sql](database/setup/01_create_pdb.sql), [02_create_user.sql](database/setup/02_create_user.sql), [03_tablespaces.sql](database/setup/03_tablespaces.sql), [04_archive_log.sql](database/setup/04_archive_log.sql), [05_verify.sql](database/setup/05_verify.sql), plus [06_em_express.sql](database/setup/06_em_express.sql) for the EM Express port
+- **Evidence:** [screenshots/](screenshots/)
+
+Archive logging is a container-level setting, so it is checked, not changed, for the PDB. The explanation is in the header of `04_archive_log.sql`.
 
 ## 8. References
 
