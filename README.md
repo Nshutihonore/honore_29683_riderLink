@@ -7,7 +7,7 @@
 - **University:** Adventist University of Central Africa (AUCA)
 - **Tools:** Oracle Database, SQL Developer, Oracle APEX
 - **Repository:** honore_29683_riderLink
-- **Current phase:** Phase III (Pluggable Database Creation)
+- **Current phase:** Phase IV (Database Design and Data Loading)
 
 ---
 
@@ -88,7 +88,12 @@ data/raw/           raw dataset file (never edited)
 data/dataset_card.md  source, licence, size and data-quality counts
 docs/design/        normalization.md, erd.png, data_dictionary.md
 database/setup/     numbered SQL scripts for the PDB (Phase III)
-screenshots/        EM Express screenshots and query output
+database/ddl/       tables, constraints, indexes, views (Phase IV)
+database/dml/       staging load, cleaning, table load (Phase IV)
+database/tests/     constraint, cascade and validation tests (Phase IV)
+queries/            join, GROUP BY, subquery, view and index-plan queries
+screenshots/        EM Express (Phase III) and p4_ output screenshots (Phase IV)
+RUN_ORDER.md        how to run the Phase IV scripts, with screenshot names
 innovation/         APEX app documentation and screenshots
 ```
 
@@ -124,6 +129,37 @@ The design has 11 tables: SERVICE_CITY, RIDER, VEHICLE_TYPE, RESTAURANT, AREA_TY
 - **Evidence:** [screenshots/](screenshots/)
 
 Archive logging is a container-level setting, so it is checked, not changed, for the PDB. The explanation is in the header of `04_archive_log.sql`.
+
+## Phase IV – Database Design and Data Loading
+
+Everything runs as `honore_admin` in the PDB `wed_29683_honore_riderlink_db`. The scripts are numbered; the run order and screenshot names are in [RUN_ORDER.md](RUN_ORDER.md).
+
+**Design**
+- **Final ERD (crow's foot, delete rules labelled):** [docs/design/erd.png](docs/design/erd.png), source [docs/design/erd.dot](docs/design/erd.dot)
+- **Data dictionary** with table justification, 3NF argument, foreign-key decision table, indexes and views: [docs/design/data_dictionary.md](docs/design/data_dictionary.md)
+
+**Build (DDL)**
+- [01_create_tables.sql](database/ddl/01_create_tables.sql): 11 tables in `riderlink_data`, identity primary keys, named NOT NULL constraints.
+- [02_constraints.sql](database/ddl/02_constraints.sql): named `pk_`, `fk_`, `uq_`, `ck_` constraints, all ENABLED and VALIDATED.
+- [03_indexes.sql](database/ddl/03_indexes.sql): an index on every foreign key, plus composite and function-based indexes, in `riderlink_idx`.
+- [04_views.sql](database/ddl/04_views.sql): 5 views: `vw_order_details` (reporting), `vw_daily_summary` and `vw_city_workload` (GROUP BY), `vw_rider_performance` (WITH READ ONLY), `vw_delivered_orders` (WITH CHECK OPTION).
+
+**Foreign-key actions:** 1 `ON DELETE CASCADE` (order_assignment to delivery_order), 3 `ON DELETE SET NULL` (delivery_order to area_type, weather_condition, traffic_level) and 7 `NO ACTION`. Oracle has no `ON UPDATE CASCADE` and no `RESTRICT`; primary keys are identity columns that never change, so they are not needed (explained in the data dictionary).
+
+**Data loading**
+- Source: [data/raw/train_sample.csv](data/raw/train_sample.csv), a sample of **3,236 orders from 100 riders** cut from the full `train.csv` (fixed seed 29683).
+- [05_staging_load.sql](database/dml/05_staging_load.sql) (and [05b_staging_inserts.sql](database/dml/05b_staging_inserts.sql)): all-text staging table, no cleaning at load.
+- [06_clean.sql](database/dml/06_clean.sql): trims, "NaN" to NULL, removes the "conditions " and "(min) " prefixes, with a row count for every step.
+- [07_load_tables.sql](database/dml/07_load_tables.sql): loads parent tables first, then children, with all constraints enabled.
+
+**Tests and validation**
+- [08_constraint_tests.sql](database/tests/08_constraint_tests.sql): violations that raise ORA-00001, ORA-02291, ORA-01400, ORA-02290, ORA-01402 and ORA-42399, then the constraint status list.
+- [09_cascade_tests.sql](database/tests/09_cascade_tests.sql): CASCADE, SET NULL and NO ACTION demonstrated.
+- [10_validation.sql](database/tests/10_validation.sql): row counts, zero orphan rows, constraint status.
+- [queries/](queries/): joins, GROUP BY, subqueries, view results and the index plan before and after (`q01` to `q05`).
+- **Evidence:** the `p4_` images in [screenshots/](screenshots/).
+
+**Note on the data:** the dataset records Indian cities, so city names are mapped from the city codes in the data as a design assumption. It is used as realistic order and rider activity for a Kigali-style service (see section 3).
 
 ## 8. References
 
