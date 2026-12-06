@@ -7,7 +7,7 @@
 - **University:** Adventist University of Central Africa (AUCA)
 - **Tools:** Oracle Database, SQL Developer, Oracle APEX
 - **Repository:** honore_29683_riderLink
-- **Current phase:** Phase IV (Database Design and Data Loading)
+- **Current phase:** Phase V (PL/SQL Development)
 
 ---
 
@@ -92,8 +92,11 @@ database/ddl/       tables, constraints, indexes, views (Phase IV)
 database/dml/       staging load, cleaning, table load (Phase IV)
 database/tests/     constraint, cascade and validation tests (Phase IV)
 queries/            join, GROUP BY, subquery, view and index-plan queries
-screenshots/        EM Express (Phase III) and p4_ output screenshots (Phase IV)
+plsql/              Phase V: functions, procedures, packages, analytics, setup and design answers (plsql/README.md)
+tests/              Phase V: test scripts and recorded test results
+screenshots/        EM Express (Phase III), p4_ (Phase IV) and p5_ (Phase V) screenshots
 RUN_ORDER.md        how to run the Phase IV scripts, with screenshot names
+RUN_ORDER_phase5.md how to run the Phase V scripts, with screenshot names
 innovation/         APEX app documentation and screenshots
 ```
 
@@ -160,6 +163,19 @@ Everything runs as `honore_admin` in the PDB `wed_29683_honore_riderlink_db`. Th
 - **Evidence:** the `p4_` images in [screenshots/](screenshots/).
 
 **Note on the data:** the dataset records Indian cities, so city names are mapped from the city codes in the data as a design assumption. It is used as realistic order and rider activity for a Kigali-style service (see section 3).
+
+## Phase V – PL/SQL development
+
+All logic is in the PDB `wed_29683_honore_riderlink_db` and enforces the rule that a rider at capacity cannot be assigned another order.
+
+- **Design answers:** [plsql/README.md](plsql/README.md)
+- **Functions (5):** [plsql/functions/](plsql/functions/) (`fn_get_config`, `fn_get_vehicle_capacity`, `fn_get_active_load`, `fn_is_valid_order_code`, `fn_rider_can_accept`)
+- **Procedures (5):** [plsql/procedures/](plsql/procedures/) (`proc_register_order`, `proc_assign_rider`, `proc_complete_delivery`, `proc_reassign_order`, `proc_log_denied`) using IN, OUT and IN OUT parameters
+- **Package:** [plsql/packages/](plsql/packages/) `dispatch_pkg` with explicit cursor, BULK COLLECT, FORALL and private helpers
+- **Window functions (4):** [plsql/analytics/](plsql/analytics/)
+- **Tests (87, with expected vs actual):** [tests/](tests/) and [tests/test_results.md](tests/test_results.md)
+- **Run order and screenshot names:** [RUN_ORDER_phase5.md](RUN_ORDER_phase5.md)
+- **Evidence:** `p5_` images in [screenshots/](screenshots/)
 
 ## 8. References
 
