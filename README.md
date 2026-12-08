@@ -7,7 +7,7 @@
 - **University:** Adventist University of Central Africa (AUCA)
 - **Tools:** Oracle Database, SQL Developer, Oracle APEX
 - **Repository:** honore_29683_riderLink
-- **Current phase:** Phase V (PL/SQL Development)
+- **Current phase:** Phase VI (Triggers, auditing, trace and security)
 
 ---
 
@@ -93,10 +93,14 @@ database/dml/       staging load, cleaning, table load (Phase IV)
 database/tests/     constraint, cascade and validation tests (Phase IV)
 queries/            join, GROUP BY, subquery, view and index-plan queries
 plsql/              Phase V: functions, procedures, packages, analytics, setup and design answers (plsql/README.md)
-tests/              Phase V: test scripts and recorded test results
-screenshots/        EM Express (Phase III), p4_ (Phase IV) and p5_ (Phase V) screenshots
+plsql/triggers/     Phase VI: rule function, compound and simple triggers, test clock
+plsql/security/     Phase VI: roles, users and the injection-safe search procedure
+trace/              Phase VI: SQL Trace and TKPROF reports of two transactions
+tests/              Phase V and VI: test scripts and recorded test results
+screenshots/        EM Express (Phase III), p4_ (IV), p5_ (V) and p6_ (VI) screenshots
 RUN_ORDER.md        how to run the Phase IV scripts, with screenshot names
 RUN_ORDER_phase5.md how to run the Phase V scripts, with screenshot names
+RUN_ORDER_phase6.md how to run the Phase VI scripts, with screenshot names
 innovation/         APEX app documentation and screenshots
 ```
 
@@ -176,6 +180,19 @@ All logic is in the PDB `wed_29683_honore_riderlink_db` and enforces the rule th
 - **Tests (87, with expected vs actual):** [tests/](tests/) and [tests/test_results.md](tests/test_results.md)
 - **Run order and screenshot names:** [RUN_ORDER_phase5.md](RUN_ORDER_phase5.md)
 - **Evidence:** `p5_` images in [screenshots/](screenshots/)
+
+## Phase VI – Weekday and holiday rule, auditing, trace and security
+
+**Rule:** INSERT, UPDATE and DELETE are refused on weekdays (Monday to Friday) and on public holidays of the upcoming month. Every attempt, allowed or denied, is written to `DML_AUDIT_LOG` with the user name.
+
+- **Rule function and triggers:** [plsql/triggers/](plsql/triggers/): `fn_check_restriction`, one compound trigger on `DELIVERY_ORDER`, simple triggers on `ORDER_ASSIGNMENT`, `RIDER` and `RESTAURANT`
+- **Tables:** `HOLIDAYS` (Rwanda 2026-2027) and `DML_AUDIT_LOG` created by [plsql/setup/20_phase6_setup.sql](plsql/setup/20_phase6_setup.sql)
+- **Security:** [plsql/security/](plsql/security/): roles and users with least privilege, and a search procedure protected against SQL injection
+- **Audit queries:** [queries/q06_audit_latest.sql](queries/q06_audit_latest.sql), [q07](queries/q07_audit_summary.sql), [q08](queries/q08_audit_denied_detail.sql)
+- **SQL Trace and TKPROF (two transactions compared):** [trace/](trace/)
+- **Tests:** [tests/20 to 27](tests/)
+- **Report with answers, screenshots and feedback:** [docs/phase6_report.pdf](docs/phase6_report.pdf)
+- **Run order and screenshot names:** [RUN_ORDER_phase6.md](RUN_ORDER_phase6.md)
 
 ## 8. References
 
