@@ -15,7 +15,7 @@ SET LINESIZE 220
 SET PAGESIZE 100
 SET DEFINE OFF
 
--- Connect in SQL Developer with:  user READER_USER   password Reader#2026   service wed_29683_honore_riderlink_db
+-- Connect in SQL Developer with:  user READER_USER   password <the one you chose in script 31>   service wed_29683_honore_riderlink_db
 SET SERVEROUTPUT ON SIZE UNLIMITED
 DECLARE
   l_act VARCHAR2(40);

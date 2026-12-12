@@ -32,4 +32,4 @@ SELECT DBMS_XDB_CONFIG.GETHTTPSPORT AS https_port FROM dual;
 ALTER SYSTEM REGISTER;
 
 -- Then open  https://localhost:5583/em  in a browser (accept the certificate warning),
--- and log in as honore_admin with the password honore. Leave the Container field empty.
+-- and log in as honore_admin with the password you chose in script 01. Leave the Container field empty.

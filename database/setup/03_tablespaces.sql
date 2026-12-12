@@ -15,7 +15,7 @@ SET LINESIZE 200
 SHOW USER
 SHOW CON_NAME
 -- Both lines must show honore_admin and WED_29683_HONORE_RIDERLINK_DB. If not, reconnect:
--- CONNECT honore_admin/honore@//192.168.245.128:1521/wed_29683_honore_riderlink_db
+-- CONNECT honore_admin@//192.168.245.128:1521/wed_29683_honore_riderlink_db   (you are asked for the password)
 
 -- If DB_CREATE_FILE_DEST is empty, add a file name to each statement, for example:
 --   DATAFILE '/opt/oracle/oradata/.../riderlink_data01.dbf' SIZE 100M ...

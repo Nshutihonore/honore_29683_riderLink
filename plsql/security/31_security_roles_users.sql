@@ -67,9 +67,15 @@ GRANT EXECUTE ON fn_check_restriction   TO riderlink_dispatcher;
 -- NOT granted to anybody: test_clock_pkg (nobody can fake the date), proc_log_dml_attempt, proc_check_dml_rule,
 -- INSERT/UPDATE/DELETE on any table, any right on dml_audit_log, app_config and holidays (only the owner changes them).
 
--- 3. Users (passwords are for this course project only; change them for real use)
-CREATE USER dispatcher_user IDENTIFIED BY "Dispatch#2026" DEFAULT TABLESPACE riderlink_data QUOTA 0 ON riderlink_data;
-CREATE USER reader_user     IDENTIFIED BY "Reader#2026"   DEFAULT TABLESPACE riderlink_data QUOTA 0 ON riderlink_data;
+-- 3. Users. The passwords are typed when the script runs and are never written in the file.
+SET DEFINE ON
+ACCEPT disp_pw CHAR PROMPT 'Choose a password for DISPATCHER_USER: ' HIDE
+ACCEPT read_pw CHAR PROMPT 'Choose a password for READER_USER: ' HIDE
+CREATE USER dispatcher_user IDENTIFIED BY "&disp_pw" DEFAULT TABLESPACE riderlink_data QUOTA 0 ON riderlink_data;
+CREATE USER reader_user     IDENTIFIED BY "&read_pw"  DEFAULT TABLESPACE riderlink_data QUOTA 0 ON riderlink_data;
+UNDEFINE disp_pw
+UNDEFINE read_pw
+SET DEFINE OFF
 GRANT riderlink_dispatcher TO dispatcher_user;
 GRANT riderlink_reader     TO reader_user;
 

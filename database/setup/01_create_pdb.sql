@@ -26,8 +26,11 @@ SHOW PARAMETER db_create_file_dest
 -- of your own database files, found with: SELECT name FROM v$datafile WHERE rownum <= 3;):
 -- ALTER SYSTEM SET db_create_file_dest = 'C:\APP\TREAKY\PRODUCT\21C\ORADATA' SCOPE=BOTH;
 
+SET DEFINE ON
+ACCEPT admin_pw CHAR PROMPT 'Choose the password for honore_admin (it is not stored in this file): ' HIDE
 CREATE PLUGGABLE DATABASE wed_29683_honore_riderlink_db
-  ADMIN USER honore_admin IDENTIFIED BY honore;
+  ADMIN USER honore_admin IDENTIFIED BY "&admin_pw";
+UNDEFINE admin_pw
 -- Oracle gives the admin user the PDB_DBA role here. The DBA role is granted in script 02.
 
 -- Open the PDB and save its state so it opens by itself after a CDB restart.
@@ -44,6 +47,6 @@ SELECT con_name, state FROM dba_pdb_saved_states WHERE con_name = UPPER('wed_296
 -- Variant for installations WITHOUT Oracle Managed Files (use instead of the
 -- CREATE statement above; change the folder to your installation's path):
 -- CREATE PLUGGABLE DATABASE wed_29683_honore_riderlink_db
---   ADMIN USER honore_admin IDENTIFIED BY honore
+--   ADMIN USER honore_admin IDENTIFIED BY "<your_password>"
 --   FILE_NAME_CONVERT = ('pdbseed', 'wed_29683_honore_riderlink_db');
 -- ---------------------------------------------------------------------

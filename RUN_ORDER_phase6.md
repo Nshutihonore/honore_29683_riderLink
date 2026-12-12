@@ -29,8 +29,8 @@ Connect SQL Developer as **honore_admin** to the PDB `wed_29683_honore_riderlink
 
 ## New users to connect with (step 14 and 15)
 Create two new connections in SQL Developer (green plus): same host, port and service name as `wed_29683_honore_riderlink_db`:
-- `DISPATCHER_USER` / `Dispatch#2026`
-- `READER_USER` / `Reader#2026`
+- `DISPATCHER_USER` / the password you typed when you ran script 31
+- `READER_USER` / the password you typed when you ran script 31
 
 ## TKPROF (step 17)
 1. After script 25 or 26, copy the `TRACE_FILE` path it prints (it ends in `RL_TX1_BULK.trc` or `RL_TX2_ROWS.trc`). The database runs on the computer where Oracle is installed, so run the next commands there.
