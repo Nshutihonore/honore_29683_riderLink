@@ -59,7 +59,8 @@ This project builds an Oracle database that records restaurants, orders and ride
 |---|---|
 | Dataset | Food Delivery Dataset (Gaurav Malik), Kaggle |
 | Link | https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset |
-| Licence | **[copy the License line from the Kaggle Data Card before submission]** |
+| Licence | Kaggle lists it as "Other (specified in description)". The dataset description states no further terms, so the data is used here only for non-commercial academic coursework, with credit to the author (Gaurav Malik) and a link to the source. |
+| Downloaded | 12 December 2026 || Kaggle lists it as "Other (specified in description)". The dataset description states no further terms, so the data is used here only for non-commercial academic coursework, with credit to the author (Gaurav Malik) and a link to the source. |
 | File | `data/raw/train.csv`, stored unchanged in `data/raw/` |
 | Size | 45,593 delivery records x 20 columns, about 7.8 MB, 11 Feb to 6 Apr 2022 |
 | Loaded sample | `data/raw/train_sample.csv`: **3,236 orders from 100 riders** (fixed seed 29683) |
