@@ -9,7 +9,8 @@
 | Name | Food Delivery Dataset |
 | Source link | https://www.kaggle.com/datasets/gauravmalik26/food-delivery-dataset |
 | Author on Kaggle | Gaurav Malik |
-| Licence | **[copy the License line from the Kaggle Data Card before submission]** |
+| Licence | Kaggle lists it as "Other (specified in description)". The dataset description states no further terms, so the data is used here only for non-commercial academic coursework, with credit to the author (Gaurav Malik) and a link to the source. |
+| Downloaded | 12 December 2026 | Kaggle lists it as "Other (specified in description)". The dataset description states no further terms, so the data is used here only for non-commercial academic coursework, with credit to the author (Gaurav Malik) and a link to the source. |
 | Raw file | `data/raw/train.csv`, saved exactly as downloaded, never edited |
 | Format | CSV, comma-separated, 1 header row, all values stored as text |
 | Size | 45,593 data rows × 20 columns, about 7.8 MB |
